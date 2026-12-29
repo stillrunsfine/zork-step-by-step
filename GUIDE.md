@@ -859,11 +859,11 @@ changes what happens afterwards, and that's why you run all the games again and 
 
 Is the rule good? Five more wins in 2,000 could be luck. So we ran 60,000: 59,496 wins instead of 59,348. It's good.
 
-**The next death is yours.** People who tested this guide took the pile with the 6, watched game 153, and found one more
-line. It empties the whole pile. If you want to find it, too: he's stuck because the passage is so narrow. Rule 5 in
+**The next death is yours.** Take the pile with the 6, and watch game 153. There's one more line in it, and it empties the
+whole pile. If you want to find it, too: he's stuck because the passage is so narrow. Rule 5 in
 `rules.py` is about that passage. Copy its function `after_each_step` into your class, below `rest`. Then let him type
 `inventory` in there, watch game 153, and you see what else he's carrying. Let him drop one thing at a time, and run them all
-again. The first guess may make it worse. That happened to our testers, too.
+again. The first guess may make it worse. That happened when we tested this guide, too.
 
 From here on, you change only the class `MyHero`. If you write a function that already exists in `rules.py` or `hero.py`,
 yours replaces the old one. So copy the old lines into it first, and then change them. Some handles that help:
