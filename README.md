@@ -2,6 +2,8 @@
 
 The folder of the video. After every step, something works on your own computer.
 
+New to this, or stuck? [GUIDE.md](GUIDE.md) takes you through everything, one small step at a time.
+
 **You need** Python 3.9 or newer, and from step 2 on a C compiler. Nothing else gets installed.
 Open a terminal in this folder. On Windows, type `python` wherever it says `python3` here.
 
