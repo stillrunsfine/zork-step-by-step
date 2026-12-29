@@ -28,6 +28,8 @@ def compilers():
 
 
 def build():
+    if sys.maxsize < 2**32:
+        sys.exit("This is a 32-bit Python, and the box needs a 64-bit one. Get the 64-bit Python from python.org.")
     flags = ["-O3", "-shared", "-o", NAME, "zm.c"]
     if sys.platform != "win32":
         flags.insert(0, "-fPIC")
