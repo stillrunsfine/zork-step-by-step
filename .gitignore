@@ -1,0 +1,8 @@
+zork1.z3
+zork1-changed.z3
+libzm.dylib
+libzm.so
+zm.dll
+zm.lib
+zm.pdb
+__pycache__/
