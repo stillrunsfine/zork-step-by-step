@@ -280,7 +280,7 @@ A program for changing text files is called an editor, and there's already a sim
 - **Save before you run it.** If nothing has changed, you've probably forgotten that.
 - **In Python, the spaces at the start of a line matter.** They say what belongs to what. Use the space bar, not the Tab key.
 - **Keep a copy** before you change something: on Mac and Linux `cp rules.py rules-old.py`, on Windows
-  `copy rules.py rules-old.py`. To go back, do it the other way around.
+  `copy rules.py rules-old.py`. To go back, do it the other way around: `cp rules-old.py rules.py`.
 - **Change it back** when you've tried something out. Otherwise, your numbers won't be the ones in this guide any more.
 
 ---
@@ -289,7 +289,7 @@ A program for changing text files is called an editor, and there's already a sim
 
 Three things before you start:
 
-- **On Windows, type `python` wherever it says `python3` here.** Everything behind it stays the same.
+- **On Windows, type `python` wherever it says `python3` here.** Everything after it stays the same.
 - The same number gives the same game on every computer. So you should see exactly the numbers in this guide.
   Where yours will be different, we say so.
 - When we say how long something takes, we mean on our computer, which has 14 cores. A core is one worker inside a
@@ -428,7 +428,8 @@ The heart of the box is one loop, a piece of code that runs again and again: [`w
 
 **Is it still Zork in there?** You can check that, if you like. [Frotz](https://gitlab.com/DavidGriffith/frotz) is a
 well-known program that plays Zork. Install it with `sudo apt install frotz` on Ubuntu, Debian and Mint, or
-with `brew install frotz` on a Mac that has [Homebrew](https://brew.sh), a program that installs other programs. We haven't tried this part on Windows.
+with `brew install frotz` on a Mac that has [Homebrew](https://brew.sh), a program that installs other programs.
+We've tried this part on Linux, and on a Mac with a Frotz that we built ourselves. We haven't tried it on Windows.
 
 ```sh
 python3 step2_frotz.py
@@ -466,7 +467,7 @@ And now one step in the dark. Look at 0 (the room), 1 (the score) and 102.
 ```
 
 **What just happened?** Zork keeps notes for itself in 240 drawers, with a number in each. He does one thing, and we
-look which numbers have moved. That's how you find out that drawer 51 is the light, and that 102 counts how often he's died.
+look at which numbers have moved. That's how you find out that drawer 51 is the light, and that 102 counts how often he's died.
 
 **Look at the code:** [`snap`](step3.py#L11) writes down all 240 numbers. The names we gave to the numbers are in
 [`world.py`](world.py), and there's a [list further down](#the-numbers-we-know).
@@ -506,7 +507,7 @@ water that gets to a room took the shortest way. The kitchen stays dry at first,
 [`ways_out`](world.py#L75).
 
 **Try this:** Write `show_way(g, "TREASURE")` at the very end of `step4.py`. That's the thief's room, and at this point
-there's `no way`, because somebody is standing in it. The names of all rooms you can ask for are in `R`, in `world.py`.
+there's `no way`, because the troll is standing in between. The names of all rooms you can ask for are in `R`, in `world.py`.
 
 ### Step 5: the plan
 
@@ -595,11 +596,11 @@ Game 1,227
 ```
 
 **What just happened?** Zork rolls dice for many things, for each blow in a fight, for example. Here, every game has a
-number, and all its dice come from that number. So the same hero with the same
-number always dies the same death. That's how you can watch him, write a rule, and see if it helps.
+number, and all its dice come from that number. So the same hero with the same number always dies the same death.
+That's how you can watch him, write a rule, and see if it helps.
 The word in parentheses is the trip he was on.
 
-**Look at the code:** all six rules are in [`rules.py`](rules.py). It has less than 100 lines, and each rule is only a few of them.
+**Look at the code:** all six rules are in [`rules.py`](rules.py). It has fewer than 100 lines, and each rule is only a few of them.
 
 **Try this:** Watch a whole game, move by move. The line in brackets comes first, but it shows where he is and how he's
 doing *after* the move below it:
@@ -690,7 +691,7 @@ few numbers from each.
   ...
   ```
 
-- `python3 step7.py 300` is the short version, if your computer needs long for 2,000.
+- `python3 step7.py 300` is the short version, if 2,000 games take too long on your computer.
 - `python3 step7.py 60000` plays 60,000 games, as in the video. That's a minute on our computer.
 
 ### Step 8: change one line of Zork
@@ -815,7 +816,7 @@ python3 my_hero.py 2000
 ...
 ```
 
-**1. Watch a death.** The second pile is the lamp. Take game 97:
+**1. Watch a death.** Look at the line with the lamp. Seven heroes ended like that. Take game 97:
 
 ```sh
 python3 my_hero.py watch 97
@@ -826,7 +827,8 @@ well again. The living room has its own light. But his lamp is burning all the t
 
 **2. Write the rule.** Rule 3 is the one that says how he rests. Take it from `rules.py`, and add one line. In `my_hero.py`,
 the class `MyHero` is your hero. A class is a bundle of functions, and a function is a piece of code with a name. It starts
-with `def`. Put this one right below the two lines that are already there:
+with `def`. Put this one into the class. That means: below the line in quotes under `class MyHero(Hero6):`, and above
+`def ending(number):`. At the end of the file, it would do nothing.
 
 ```python
     def rest(self):
@@ -857,8 +859,11 @@ changes what happens afterwards, and that's why you run all the games again and 
 
 Is the rule good? Five more wins in 2,000 could be luck. So we ran 60,000: 59,496 wins instead of 59,348. It's good.
 
-**The next death is yours.** Somebody who tested this guide took the pile with the 6, watched game 153, and found one more
-line. It empties the whole pile. A hint: it has to do with what he's carrying, and if you let him type `inventory`, you see it.
+**The next death is yours.** People who tested this guide took the pile with the 6, watched game 153, and found one more
+line. It empties the whole pile. If you want to find it, too: he's stuck because the passage is so narrow. Rule 5 in
+`rules.py` is about that passage. Copy its function `after_each_step` into your class, below `rest`. Then let him type
+`inventory` in there, watch game 153, and you see what else he's carrying. Let him drop one thing at a time, and run them all
+again. The first guess may make it worse. That happened to our testers, too.
 
 From here on, you change only the class `MyHero`. If you write a function that already exists in `rules.py` or `hero.py`,
 yours replaces the old one. So copy the old lines into it first, and then change them. Some handles that help:
@@ -868,12 +873,12 @@ yours replaces the old one. So copy the old lines into it first, and then change
 | leave a fight earlier or later | `def must_leave(self, enemy):` and return `True` or `False` |
 | do something after each move at the diamond machine (rules 4 and 5 are in there) | `def after_each_step(self):` |
 | look at his strength, or how badly he's hurt | `self.hp()`, `self.wound()` |
-| send him somewhere, and take something there | `self.goto(R["GALLERY"])`, `self.fetch("ROPE")` |
+| send him somewhere, take something, or put it down | `self.goto(R["GALLERY"])`, `self.fetch("ROPE")`, `self.drop("ROPE")` |
 | type something into the game | `self.do("wait")` |
 | see what he's carrying, when you watch the game | `self.do("inventory")` |
 | know where he is, and what he has | `self.at() == R["CELLAR"]`, `self.inhand("LAMP")` |
 
-All of them are in [`hero.py`](hero.py), with one line about each.
+All of them are in [`hero.py`](hero.py).
 
 ### Find out what a drawer means
 
@@ -902,9 +907,10 @@ How it ended: won
 So 47 is the window, 108 is the rainbow, and 126 is the rug. What's 14? He only waited. Look at the moves before it: he'd
 opened the dam. Drawer 14 says that the lake is empty, and that's when a new way opens on the map.
 
-**Go on from here:** At the very end of `my_drawers.py`, add `print(changes[77])`. It moves only once in this game, too, but not from 0 to 1.
-What does it count? Then check your answer: type the same thing again in a game of your own, and see if it moves again.
-That's the real test. One change can be a coincidence.
+**Go on from here:** At the very end of `my_drawers.py`, add `print(changes[77])`. It moves only once in this game, too,
+but not from 0 to 1. What does it count? Then check your answer, because one change can be a coincidence. In game 1,227, the thief steals his
+light, and he needs one more match than usual. So change `Hero6(0)` to `Hero6(1227)` in `my_drawers.py`, run it again, and see
+if drawer 77 has moved once more.
 
 ### Change the plan
 
@@ -930,7 +936,15 @@ there, you see:
 That's 37 heroes fewer. Why would a painting matter in the temple? It's worth 10 points, and every 70 points make him one
 point stronger. Without the painting, he gets to 70 later. So he's still weak when he meets the thief in the temple.
 
-Now put `"dam"` behind `"boat"`, and nobody gets home. The pile tells you why:
+Now let him go to the dam later, after the boat. The painting stays at the end:
+
+```python
+    LEGS = ["surface", "troll", "maze",
+            "temple", "rainbow", "hades",
+            "boat", "dam", "mine", "painting"]
+```
+
+Nobody gets home, and the pile tells you why:
 
 ```text
  1,951  stuck: no way from Living Room to Reservoir North for example game 0 1 2
@@ -939,7 +953,8 @@ Now put `"dam"` behind `"boat"`, and nobody gets home. The pile tells you why:
 
 The lake is still full. Some trips open the way for others.
 
-**A trip of your own** is a name in the list and a function with the same name. This one is silly, but it works:
+**A trip of your own** is a name in the list, and a function with the same name and `leg_` in front. This one is silly, but
+it works. After the painting, he goes home and jumps:
 
 ```python
     LEGS = ["surface", "troll", "maze",
@@ -949,6 +964,11 @@ The lake is still full. Some trips open the way for others.
     def leg_applause(self):
         self.goto(R["LIVING"])
         self.do("jump")
+```
+
+```text
+ 1,979  won                                              for example game 0 1 2
+...
 ```
 
 ### Ask Zork a question of your own
@@ -1084,8 +1104,9 @@ Every file uses the ones below it. The steps are small programs on top that each
 
 ### The numbers we know
 
-Zork itself has no names for these. We found them in the way step 3 shows, so read them as "this is what it seems to do".
-In the code, most of them have a name in `world.py`.
+The game file has no names for these. The first three drawers mean the same in every game for this kind of computer. The
+others, you have to figure out, by watching them as in step 3, or by reading Zork's source. So read this list as "this is
+what it seems to do". The ones that our hero uses have a name in `world.py`.
 
 **Drawers**, read with `g.g(number)`:
 
@@ -1179,7 +1200,7 @@ python3 -c "import sys; print(sys.version.split()[0], '64-bit' if sys.maxsize > 
 | You see | Why | What to do |
 |---|---|---|
 | `The box isn't built yet. Type: python3 build_box.py` | You skipped a line | Type exactly that |
-| Nothing moves after `Building the box with ziglang.` | It's working. On our two tests, it took 95 and 139 seconds | Wait up to five minutes. The next time is faster |
+| Nothing moves after `Building the box with ziglang.` | It's working. On our two tests, it took 95 and 139 seconds | Wait up to five minutes. You need to do this only once |
 | `No C compiler worked here. ...` | There's no compiler, or it isn't complete | Do what it says for your system. On Windows, that's `python -m pip install ziglang` |
 | `No module named ziglang`, although you've installed it | There are two Pythons on your computer, and ziglang is in the other one | Use the same word for both lines: `python -m pip install ziglang`, then `python build_box.py` |
 | `xcrun: error: ...` on a Mac | Apple's tools are missing or were lost in an update | `xcode-select --install` |
@@ -1211,13 +1232,14 @@ python3 -c "import sys; print(sys.version.split()[0], '64-bit' if sys.maxsize > 
 | You see | Why | What to do |
 |---|---|---|
 | `SyntaxError: invalid character '“' (U+201C)` | The editor made curly quotes out of straight ones | Type the quotes again, as `"`. On a Mac, turn off Smart Quotes in TextEdit: Edit, Substitutions |
-| `SyntaxError: invalid syntax`, or `'(' was never closed` | A closing parenthesis, a quote or a colon is missing | Look at the line it shows, and at the line above. Older Pythons often point one line too far down |
+| `SyntaxError: invalid syntax`, or `'(' was never closed` | A closing parenthesis, a quote or a colon is missing | Look at the line it shows, and then at the lines above, up to the last one that you've changed. Older Pythons notice it only a few lines further down |
 | `IndentationError: expected an indented block ...` | The spaces in front of the line are missing | Put the line exactly below its neighbors, usually eight spaces in |
 | `IndentationError: unexpected indent` | There are too many spaces in front of the line | The same |
 | `TabError: inconsistent use of tabs and spaces in indentation` | There's a tab in front of the line | Delete it, and type spaces |
 | `NameError: name 'GARLIC' is not defined` | The quotes are missing | `"GARLIC"` |
 | `NameError: name 'fetch' is not defined`, or `'do'`, `'goto'` and so on | `self.` is missing in front | `self.fetch("GARLIC")` |
-| No error, but the numbers are the same as before | The file isn't saved, or the name after `def` has a typo, so nobody ever calls your function | Save it, and compare the name letter by letter with the one in `rules.py` |
+| No error, but the numbers are the same as before | The file isn't saved. Or the name after `def` has a typo. Or your function isn't inside the class | Save it, compare the name letter by letter with the one in `rules.py`, and check that it stands above `def ending`, four spaces in |
+| `AttributeError: 'MyHero' object has no attribute 'leg_applause'` | There's a name in `LEGS`, but no function with that name and `leg_` in front | Write the function, or fix the typo |
 | `KeyError: 'garlic'` | The names in `world.py` are written in capital letters | `"GARLIC"` |
 | `no clean game found` in step 8 | With your change in `hero.py` or `rules.py`, no hero gets to the thief unhurt | Put your rules into `my_hero.py`, and leave those two as they were |
 | `... isn't the Zork that this box was made for` for a file that you made | The box takes only files that it knows | [Take another line out of Zork](#take-another-line-out-of-zork) shows how to add yours |
