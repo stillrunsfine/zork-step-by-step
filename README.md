@@ -7,7 +7,7 @@ New to this, or stuck? [GUIDE.md](GUIDE.md) takes you through everything, one sm
 **You need** Python 3.9 or newer, and from step 2 on a C compiler. Nothing else gets installed.
 Open a terminal in this folder. On Windows, type `python` wherever it says `python3` here.
 
-**What was tested:** Windows, Mac and Linux, with Python 3.9 to 3.14. Your computer has to be a 64-bit one.
+**What was tested:** Windows, Mac and Linux, with Python 3.9 to 3.14, and on Linux with 3.15, too. Your computer has to be a 64-bit one.
 On Windows, it was tested on GitHub's test machines, not yet on somebody's own computer at home.
 There, `python -m pip install ziglang` brings the C compiler, and `build_box.py` finds it by itself. The first build
 with it takes two or three minutes, and nothing moves on the screen. That's normal.
@@ -103,6 +103,7 @@ He wins 3 in 100, and then 77. The same fights without a present are next to it,
 | `world.py` | names for the numbers, and the map |
 | `hero.py` | hands, eyes, walking, the plan |
 | `rules.py` | the six rules that keep him alive, and `play(number)` |
+| `my_hero.py`, `my_drawers.py`, `my_question.py` | for your own rules and questions, see [GUIDE.md](GUIDE.md#4-make-it-your-own) |
 
 The same number gives the same game on every computer, so you should see exactly the numbers above.
 Only the seconds are your own.
