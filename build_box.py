@@ -2,6 +2,7 @@
 
 It needs a C compiler and tries cc, clang and gcc, then the one that comes with "pip install ziglang".
 """
+import importlib.util
 import shutil
 import subprocess
 import sys
@@ -31,6 +32,9 @@ def build():
         flags.insert(0, "-fPIC")
     said = []
     for cc in compilers():
+        if "ziglang" in cc and importlib.util.find_spec("ziglang"):
+            print("Building the box with ziglang. The first time, that takes two or three minutes,\n"
+                  "and nothing moves on the screen. That's normal. Please wait.", flush=True)
         done = subprocess.run(cc + flags, cwd=HERE, capture_output=True, text=True)
         if done.returncode == 0 and (HERE / NAME).exists():
             print("built", NAME, "with", "ziglang" if "ziglang" in cc else cc[0])
