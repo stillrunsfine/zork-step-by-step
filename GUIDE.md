@@ -1198,7 +1198,7 @@ python3 -c "import sys; print(sys.version.split()[0], '64-bit' if sys.maxsize > 
 | `FileNotFoundError: [Errno 2] No such file or directory: 'zork1.z3'` in step 1 | The game isn't in this folder | `python3 get_zork.py`. If you've done that, you're in another folder |
 | `The game could not be fetched (...)` | No internet, or something blocks it | Do the four points that the script prints. You download one file with your browser |
 | `The game could not be fetched (what came isn't the right file: ...)` | Something in between sent another file, a login page, for example | Do the four points, or try another network |
-| `There is a zork1.z3 here, but it isn't the right one (...)` | A broken download, or another version of Zork | Delete `zork1.z3` from this folder, and type `python3 get_zork.py` |
+| `There is a zork1.z3 here, but it isn't the right one (...)` | A broken download, or another version of Zork | Move `zork1.z3` out of this folder, and type `python3 get_zork.py` |
 | `zork1.z3 isn't the Zork that this box was made for. ...` | The same. All the numbers here belong to one exact version | The same |
 | `zork1.z3 isn't a game that this box can play.` | The box couldn't open the file. We've never seen this one | Move the folder to a place with a short and simple name. If it stays, [tell us](#7-still-stuck) |
 
@@ -1215,7 +1215,7 @@ python3 -c "import sys; print(sys.version.split()[0], '64-bit' if sys.maxsize > 
 | `No module named pip` | Your Python came without pip, the program that installs packages | On Linux, you don't need it: `sudo apt install gcc` |
 | `PermissionError: [Errno 13] Permission denied: ...` | You're not allowed to write in this folder | Move the folder to a place that belongs to you, like your home folder or Documents |
 | `OSError: ...` with `libzm` or `zm.dll` in the line, and words like `invalid ELF header`, `file too short`, `incompatible architecture` or `not a valid Win32 application` | The box was built on another computer, by another kind of Python, or not to the end | Delete `libzm.dylib`, `libzm.so` or `zm.dll`, whichever is there, and type `python3 build_box.py` |
-| On Windows, `zm.dll` disappears, or access to it is denied | An antivirus program may be holding it. It doesn't know the file, because you've just made it | Look into the program's list of blocked files, allow this one, and build again. Close other terminals that still run a step |
+| On Windows, `zm.dll` disappears, or access to it is denied | An antivirus program may be holding it. It doesn't know the file, because it was made on your computer a moment ago | First close other terminals that still run a step, and build again. If it's the antivirus program, read what it says about the file. `zm.dll` is made from [`zm.c`](zm.c), and you can read all of that. If you aren't sure, leave it blocked, and [tell us](#7-still-stuck) which program it was and what it said |
 
 ### Running the steps
 
@@ -1224,13 +1224,14 @@ python3 -c "import sys; print(sys.version.split()[0], '64-bit' if sys.maxsize > 
 | Nothing moves in `step7.py 2000` | It prints only at the end | Wait, or stop it with Ctrl+C and try `python3 step7.py 300` |
 | A long text that ends with `KeyboardInterrupt` | You pressed Ctrl+C | Nothing. That's how Python says goodbye |
 | `After step6.py comes a number from 0 to 6, or one of these words: all, bat, garlic` | It doesn't know that hero | For example `python3 step6.py 3` |
+| `After the word game comes a number, ...` or `The second word can be: whole, or game and a number, ...` in `step6.py` | A number is missing, or there's a typo | For example `python3 step6.py bat game 0` |
 | `IndexError: list index out of range` in `step7.py` | There are only the rules 0 to 6 | `python3 step7.py 2000 6` |
 | `IndexError: list index out of range` in `step2.py` | The number is missing after `hero` | `python3 step2.py hero 4711` |
 | `ValueError: invalid literal for int() with base 10: '4,711'` | A number with a comma, or a word where a number belongs | Type the number without a comma: `4711` |
 | `ModuleNotFoundError: No module named 'box'` | You have only one of the files | Get the whole folder. The files need each other |
 | `There is no dfrotz on this computer. ...` | Frotz isn't installed | Install it, or skip `step2_frotz.py`. Nothing else needs it |
 | `subprocess.TimeoutExpired: ...` in `step2_frotz.py` | Frotz took longer than five minutes for one game | Try it with fewer games: `python3 step2_frotz.py 10` |
-| `The line isn't where it should be. ...` in step 8 | The game file it started from was already changed | Delete `zork1.z3` and `zork1-changed.z3`, and type `python3 get_zork.py` |
+| `The line isn't where it should be. ...` in step 8 | The game file it started from was already changed | Move `zork1.z3` and `zork1-changed.z3` out of this folder, and type `python3 get_zork.py` |
 | `RuntimeError: the box stopped: ...` | The box met something that it doesn't know. We've never seen it with this Zork | Please [tell us](#7-still-stuck) |
 | Your numbers are different from ours | You've changed a file, maybe without meaning to | Get a fresh copy of the folder, and compare. If they still differ, [tell us](#7-still-stuck) |
 
