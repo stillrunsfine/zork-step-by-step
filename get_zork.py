@@ -9,6 +9,8 @@ import sys
 import urllib.request
 from pathlib import Path
 
+from build_box import PYTHON
+
 HERE = Path(__file__).resolve().parent
 VERSION = "97b7b3d68c075dd9af7da499c3e9690ada3471fd"
 PAGE = "https://github.com/historicalsource/zork1/blob/" + VERSION + "/COMPILED/zork1.z3"
@@ -22,7 +24,7 @@ You can do it by hand:
   1. Open this page in your browser: {PAGE}
   2. Press the download button (its name is "Download raw file").
   3. Put the file zork1.z3 into this folder: next to get_zork.py.
-  4. Type this again: python3 get_zork.py   It then checks the file."""
+  4. Type this again: {PYTHON} get_zork.py   It then checks the file."""
 
 
 def fetch(name):
@@ -50,7 +52,7 @@ def main():
     if game.exists():
         if not is_right(game.read_bytes()):
             sys.exit(f"There is a zork1.z3 here, but it isn't the right one ({game.stat().st_size:,} bytes, and the game has {SIZE:,}).\n"
-                     "Move it away and type this again: python3 get_zork.py")
+                     f"Move it away and type this again: {PYTHON} get_zork.py")
         print("zork1.z3 is already here, and it's the right one.")
     else:
         data = fetch("COMPILED/zork1.z3")

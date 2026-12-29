@@ -10,13 +10,14 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 NAME = {"win32": "zm.dll", "darwin": "libzm.dylib"}.get(sys.platform, "libzm.so")
+PYTHON = "python" if sys.platform == "win32" else "python3"      # what you type for Python on this computer
 
-HELP = """
+HELP = f"""
 No C compiler worked here. One of these puts one on your computer:
   Mac      xcode-select --install
   Linux    sudo apt install gcc      (or your system's word for it)
   Windows  python -m pip install ziglang
-Then type this again: python3 build_box.py"""
+Then type this again: {PYTHON} build_box.py"""
 
 
 def compilers():

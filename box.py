@@ -4,20 +4,20 @@ import hashlib
 import os
 from pathlib import Path
 
-from build_box import NAME
+from build_box import NAME, PYTHON
 from get_zork import SHA256
 
 HERE = Path(__file__).resolve().parent
 ZORK = Path(os.environ.get("ZORK", HERE / "zork1.z3"))
 
 if not (HERE / NAME).exists():
-    raise SystemExit("The box isn't built yet. Type: python3 build_box.py")
+    raise SystemExit(f"The box isn't built yet. Type: {PYTHON} build_box.py")
 if not ZORK.exists():
-    raise SystemExit("The game isn't here yet. Type: python3 get_zork.py")
+    raise SystemExit(f"The game isn't here yet. Type: {PYTHON} get_zork.py")
 # The box trusts the game file, so it only gets the two that we know: Zork, and the Zork of step 8 with one line changed.
 KNOWN = {SHA256, "07eb4a9cf85dfd4749b7422fe950c44e577044dafbd06c17e46799ee83233c10"}
 if hashlib.sha256(ZORK.read_bytes()).hexdigest() not in KNOWN:
-    raise SystemExit(f"{ZORK.name} isn't the Zork that this box was made for. Move it away and type: python3 get_zork.py")
+    raise SystemExit(f"{ZORK.name} isn't the Zork that this box was made for. Move it away and type: {PYTHON} get_zork.py")
 
 
 class Die(C.Structure):

@@ -8,7 +8,7 @@ import random
 import sys
 from concurrent.futures import ProcessPoolExecutor
 
-from box import Game, dice_of
+from box import PYTHON, Game, dice_of
 from world import DEATHS, O, SCORE, TREASURES
 
 LINES = ["north", "south", "east", "west", "up", "down",
@@ -32,7 +32,7 @@ def first_hero(number):
         print(">", line, g.do(line))
     best = one_like_him(number, dice=1)[0]
     print(f"\nThis was hero number {number:,}. At his best, he had {best} of 350 points.")
-    print(f"To see him again, type: python3 step2.py hero {number}")
+    print(f"To see him again, type: {PYTHON} step2.py hero {number}")
 
 
 def one_like_him(number, dice=None):

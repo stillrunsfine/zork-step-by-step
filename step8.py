@@ -26,10 +26,10 @@ FIGHTS = 60000
 
 
 def take_the_line_out():
-    from box import ZORK                                # this also checks that it's the right Zork
+    from box import PYTHON, ZORK                        # this also checks that it's the right Zork
     game = bytearray(ZORK.read_bytes())
     if game[AT:AT + 3] != bytes.fromhex("0D 26 00"):
-        raise SystemExit("The line isn't where it should be. Type: python3 get_zork.py")
+        raise SystemExit(f"The line isn't where it should be. Type: {PYTHON} get_zork.py")
     game[AT:AT + 3] = bytes.fromhex("B4 B4 B4")
     new = FOLDER / "zork1-changed.new"
     new.write_bytes(game)
