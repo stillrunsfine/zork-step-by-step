@@ -68,7 +68,7 @@ You need three things: Python, a C compiler, and this folder.
   You can get it as a ZIP. That's one file with the whole folder packed into it.
 
 <!-- WINDOWS-STATUS: change this paragraph when somebody has run it on a Windows computer at home -->
-All eight steps were tested on Windows, Mac and Linux, with Python 3.9 to 3.14, and on Linux with 3.15, too.
+Every command in this guide was tested on Windows, Mac and Linux, with Python 3.9 to 3.15.
 On Windows, that was on GitHub's test machines, not yet on somebody's own computer at home. If something looks different
 on yours, please [tell us](#7-still-stuck).
 
