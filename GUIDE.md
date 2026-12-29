@@ -1,7 +1,7 @@
 # The full guide: get your own Zork player running
 
-This guide goes with the video "How to Make a Bot That Plays a Game: Zork, Step by Step".
-<!-- VIDEO-LINK: put the link to the video into the line above when it's public -->
+This guide goes with the video
+["How to Make a Bot That Plays a Game: Zork, Step by Step"](https://youtu.be/Eu44hChSXgA).
 It takes you from an empty computer to a program that wins Zork, and then to rules of your own.
 Don't read all of it. Jump to the part you need.
 

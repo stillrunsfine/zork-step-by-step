@@ -1,6 +1,7 @@
 # How to make a program play Zork, step by step
 
-The folder of the video. After every step, something works on your own computer.
+The folder of the video ["How to Make a Bot That Plays a Game: Zork, Step by Step"](https://youtu.be/Eu44hChSXgA).
+After every step, something works on your own computer.
 
 New to this, or stuck? [GUIDE.md](GUIDE.md) takes you through everything, one small step at a time.
 
