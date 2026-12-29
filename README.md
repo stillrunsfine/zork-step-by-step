@@ -5,9 +5,10 @@ The folder of the video. After every step, something works on your own computer.
 **You need** Python 3.9 or newer, and from step 2 on a C compiler. Nothing else gets installed.
 Open a terminal in this folder. On Windows, type `python` wherever it says `python3` here.
 
-**What was tested:** Mac (Apple chip) and Linux (Intel/AMD), with Python 3.9 to 3.14. Your computer has to be a 64-bit one.
-Windows was **not** tested. It should work there after `python -m pip install ziglang`, which brings a C compiler
-that `build_box.py` finds by itself. If something goes wrong on Windows, tell us what you see.
+**What was tested:** Windows, Mac and Linux, with Python 3.9 to 3.14. Your computer has to be a 64-bit one.
+On Windows, it was tested on GitHub's test machines, not yet on somebody's own computer at home.
+There, `python -m pip install ziglang` brings the C compiler, and `build_box.py` finds it by itself. The first build
+with it takes two or three minutes, and nothing moves on the screen. That's normal.
 
 ## First: get the game
 
@@ -81,7 +82,8 @@ and you see how they end, the biggest pile first, with a few game numbers from e
 Take one that he lost, and watch it: `python3 step6.py 6 game 584`. Then write a line.
 
 - `python3 step7.py 2000 3` plays with only the first three rules.
-- `python3 step7.py 2000 bat` is the one for you: this hero gets blown up. The line he needs is at the end of `rules.py`.
+- `python3 step7.py 2000 bat` is the one for you: this hero gets blown up. Watch him with
+  `python3 step6.py bat game 0`. The line he needs is at the end of `rules.py`.
 - `python3 step7.py 60000` plays 60,000 games. How long that takes depends on your computer.
 
 ## Step 8: change one line of Zork
