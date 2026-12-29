@@ -5,18 +5,23 @@ You type:  python3 step6.py            game 1,227 without any of the six rules: 
            python3 step6.py all        all seven, one line each
            python3 step6.py 3 whole    every move of the game with three rules
            python3 step6.py 3 game 42  another game
+           python3 step6.py bat game 0 the hero of step 7 who forgets the garlic
 """
 import sys
 
 import rules
 from box import words
 
-RULES = int(sys.argv[1]) if sys.argv[1:] and sys.argv[1].isdigit() else 0
+HEROES = {str(n): hero for n, hero in enumerate(rules.HEROES)}
+HEROES.update(bat=rules.Forgetful, garlic=rules.Remembers)
+WHO = sys.argv[1] if sys.argv[1:] else "0"
+if WHO not in HEROES and WHO != "all":
+    sys.exit("After step6.py comes a number from 0 to 6, or one of these words: all, bat, garlic")
 NUMBER = int(sys.argv[3]) if sys.argv[2:3] == ["game"] else 1227
 
 
 def play(number):
-    return rules.play(number, RULES)
+    return HEROES[WHO](number).run()
 
 
 def last_three():
@@ -36,11 +41,12 @@ def whole(hero):
 
 
 if __name__ == "__main__":
-    if "all" in sys.argv:
+    if WHO == "all":
         print(f"Game {NUMBER:,}")
         for n in range(7):
             hero = rules.play(NUMBER, n)
             print(f"  rules: {n}   {hero.cause}   ({hero.turns[-1]['score']} points)")
     else:
         hero = last_three() if len(sys.argv) < 3 else whole(play(NUMBER))
-        print(f"\nGame {NUMBER:,}, rules: {RULES} of 6. How it ended: {hero.cause}")
+        who = f"rules: {WHO} of 6" if WHO.isdigit() else f"hero: {WHO}"
+        print(f"\nGame {NUMBER:,}, {who}. How it ended: {hero.cause}")
