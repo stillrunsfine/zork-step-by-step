@@ -17,6 +17,8 @@ HEROES.update(bat=rules.Forgetful, garlic=rules.Remembers)
 WHO = sys.argv[1] if sys.argv[1:] else "0"
 if WHO not in HEROES and WHO != "all":
     sys.exit("After step6.py comes a number from 0 to 6, or one of these words: all, bat, garlic")
+if sys.argv[2:3] == ["game"] and not (sys.argv[3:] and sys.argv[3].isdigit()):
+    sys.exit("After the word game comes a number, for example: game 42")
 NUMBER = int(sys.argv[3]) if sys.argv[2:3] == ["game"] else 1227
 
 

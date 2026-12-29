@@ -985,16 +985,22 @@ python3 my_question.py
 10,000 fights with each weapon
   sword           247 won =  2.5 in 100
   nasty knife   6,971 won = 69.7 in 100
-  axe             180 won =  1.8 in 100
+  axe             247 won =  2.5 in 100
 ```
 
-So that's why our hero takes the knife to the thief. The one line that makes the difference is this:
+So that's why our hero takes the knife to the thief. And the axe is exactly as good as the sword, down to the last fight.
+For Zork, a weapon is a weapon, except for one: the thief is afraid of the knife.
+
+These two lines make the difference:
 
 ```python
-    zm.zm_move(there.block, O[name], ME)            # the one thing that we change
+    zm.zm_move(there.block, O["SWORD"], 0)          # he puts his own sword away
+    zm.zm_move(there.block, O[name], ME)            # and gets this weapon: the one thing that we change
 ```
 
-It puts a thing into his hands. Everything else is the same for all three: the moment, the dice, the thief.
+The first one matters. In our first version, he kept his sword in his bag while he was testing the axe, and the axe came
+out worse than it is. If you compare two things, make sure that only one of them is there. Everything else is the same for
+all three: the moment, the dice, the thief.
 
 **How to trust your answer:** The sword is a check. Step 8 plays the same fights, with a sword and without a present, and
 `python3 step8.py 10000` counts 247 wins, too. If you build a test, let it answer a question first whose answer you know.
@@ -1042,7 +1048,8 @@ KNOWN = {SHA256, "07eb4a9cf85dfd4749b7422fe950c44e577044dafbd06c17e46799ee83233c
          "ded7f919096fe3da684991eb0ead50ebc031ad54dbbfa3f81d4bad2197391904"}
 ```
 
-Only do that with files that you made yourself from the right Zork. Now run it again:
+If you see another number than ours, don't add it. Then something else in the file is different, too. Get a fresh Zork and start
+again. The box runs whatever is in a file that it trusts, so only add files that you made yourself. Now run it again:
 
 ```sh
 python3 step8.py 10000
