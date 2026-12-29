@@ -1,0 +1,44 @@
+"""Turns zm.c into something Python can load. You type: python3 build_box.py
+
+It needs a C compiler and tries cc, clang and gcc, then the one that comes with "pip install ziglang".
+"""
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+NAME = {"win32": "zm.dll", "darwin": "libzm.dylib"}.get(sys.platform, "libzm.so")
+
+HELP = """
+No C compiler worked here. One of these puts one on your computer:
+  Mac      xcode-select --install
+  Linux    sudo apt install gcc      (or your system's word for it)
+  Windows  python -m pip install ziglang
+Then type this again: python3 build_box.py"""
+
+
+def compilers():
+    for name in ("cc", "clang", "gcc"):
+        if shutil.which(name):
+            yield [name]
+    yield [sys.executable, "-m", "ziglang", "cc"]
+
+
+def build():
+    flags = ["-O3", "-shared", "-o", NAME, "zm.c"]
+    if sys.platform != "win32":
+        flags.insert(0, "-fPIC")
+    said = []
+    for cc in compilers():
+        done = subprocess.run(cc + flags, cwd=HERE, capture_output=True, text=True)
+        if done.returncode == 0 and (HERE / NAME).exists():
+            print("built", NAME, "with", "ziglang" if "ziglang" in cc else cc[0])
+            return
+        said.append((done.stderr or "it said nothing").strip().splitlines()[-1])
+    print("\n".join(said))
+    sys.exit(HELP)
+
+
+if __name__ == "__main__":
+    build()
